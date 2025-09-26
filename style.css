@@ -1,0 +1,280 @@
+/* 
+margin 0-> menghilangkan jarak luar default semua elemen
+padding 0-> menghilangkan jarak dalam default semua elemen
+box-sizing:border box-> membuat ukuran elemen lebih mudah di kontrol
+*/
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/*
+font family-> mengubah jenis font
+line-height:1.6->membuat jarak antar baris
+color-> mengatur warna teks
+*/
+body{
+	font-family: Arial,sans-serif;
+	line-height: 1.6;
+	color: black;
+}
+
+/*
+display:flex->untuk mengatur posisi elemen, jika elemen di kasih display:flex maka semua elemen didalam otomatis bisa di atur lebih mudah
+justify-content:space between->logo di kiri, menu di kanan
+align-items:center-> supaya vertikal sejajar
+background->warna biru tua
+padding ->jarak dalam
+position:fixed-> menempel di atas saat di scrool
+width->penuh 1 baris
+top->posisinya di atas
+z-index:1000->biar di atas elemen lain
+*/
+header{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background: blue;
+	padding: 10px 30px;
+	position: fixed;
+	width: 100%;
+	top: 0;
+	z-index: 1000;
+}
+
+.judul-utama{
+	margin-top: 260px;
+	padding: 20px;
+}
+
+p{
+	color: white;
+	font-size: 18px;
+	font-family: Bahnschrift;
+}
+
+.logo{
+	display:flex;
+	align-items: center;
+
+}
+
+.logo img{
+	width: 120px;
+	height: 60px;
+	margin-right: 0px;
+}
+
+.logo h1{
+	font-size: 15px;
+	color: #fff;
+}
+
+/*
+list-style-> hilangkan bullet point
+diplay flex-> bikin item<li> sejajar horisontal
+*/
+nav ul{
+	list-style: none;
+	display: flex;
+}
+/*
+margin-left -> memberikan jarak antar item menu 
+*/
+nav ul li{
+	margin-left: 20px;
+}
+/*
+color-> warna teks menu
+text decoration->hilangkan garis bawah pada link
+font weight ->teks jadi tebal
+*/
+nav ul li a{
+	color: white;
+	text-decoration: none;
+	font-weight: bold;
+}
+/*
+efek hover di menu navigasi lebih interaktif
+*/
+nav ul li a:hover{
+	color: navajowhite;
+}
+
+/*
+background: url("gambarjudul.jpg") no-repeat center center/cover;
+	height: 100vh;->tinggi penuh layar
+	display: flex;->biar konten bisa di tengahin
+	align-items: center;->rata tengah secara vertikal
+	justify-content: flex_start;->rata kiri, center->tengah, flex-end->rata kanan
+	text-decoration: center;->teks rata tengah
+	padding: 0;jarak kanan kiri biar gak mepet
+*/
+.judul{
+	background: url("gambarjudul.jpg") no-repeat center center/cover;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	text-decoration: center;
+	padding: 50px;
+	color: #fff;
+
+	background-size: cover;
+	background-position: center;
+	animation: slide 15s infinite;
+}
+
+
+@keyframes slide{
+	0%{background-image: url("gambar4.jpg");}
+	33%{background-image: url("gambar2.jpg");}
+	66%{background-image: url("gambar3.jpg");}
+	100%{background-image: url("gambarjudul.jpg");}
+}
+
+
+/*
+	max-width: 700px;->lebar maksimal kotak
+	background: rgba(0,0,0,0.5);->hitam transparant 50%
+	padding: 30px;->ruang dalam kotak
+	border-radius: 10px;->sudut membulat
+*/
+.judul-utama{
+	max-width: 700px;
+	background: rgba(0,0,0,0.5);
+	padding: 30px;
+	border-radius: 10px;
+}
+/*
+	font-size: 28px;-> ukuran font
+	margin-bottom: 10px;->jarak bawah biar gak nempel dengan teks berikutnya
+*/
+.judul-utama h2{
+	font-size: 28px;
+	margin-bottom: 10px;
+	color: #f1c40f;
+}
+
+.judul-utama h1{
+	font font-size: 16px;
+	margin-bottom:20px ;
+}
+
+.judul-utama p{
+	font-size: 16px;
+	margin-bottom: 15px;
+}
+
+/*
+	background: #0c2d57;->warna biru tua
+	color: #fff;-> teks putih 
+	padding: 10px 20px;->ruang dalam
+	border-radius: 5px;->sudut tumpul
+	text-decoration: none;->hilangkan underline
+	transition: 0.3s;->animasi halus
+*/
+.btn_jurusan{
+	background: #0c2d57;
+	color: #fff;
+	padding: 10px 20px;
+	border-radius: 5px;
+	text-decoration: none;
+	transition: 0.3s;
+}
+
+.btn_jurusan:hover{
+	background: #f1c40f;
+	color: #000;
+}
+
+footer{
+	background: #0c2d57;
+	text-align: center;
+	padding: 15px;
+	margin-top: -5px;
+}
+
+.copyright p{
+	color: whitesmoke;
+	font-size: 15px;
+}
+
+/* menu utama
+list-style: none; - > menghilangkan bullet
+	display: flex; -> <li> di tata berjejer ke samping horisonal bukan ke bawah
+ */
+.menu{
+	list-style: none;
+	display: flex;
+}
+
+/* menu utama
+position: relative;-> elemen tetap berada di alur normal 
+halaman tapi bisa menggeser dengan 
+top,left, right, bottom tanpa mempengaruhi elemen lain
+ */
+.menu li{
+	position: relative;
+}
+
+/*dropdown*/
+.dropdown-content{
+	display: none;
+	position: absolute;
+	background: #fff;
+	min-width: 200px;
+	top: 100%;
+	left: 0;
+	border-radius: 10px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+	padding: 10px 5px;
+	transition: 0.3s;
+
+}
+/*
+
+jika elemen<li> di dalam menu sedang di hover di tunjuk mouse
+maka elemen dengan class .dropdown-content
+yang ada di dalam <li> itu akan di set displat:block(alias di tampilkan)
+*/
+.menu li:hover .dropdown-content{
+	display: block;
+}
+
+.dropdown-content li a{
+	color: #000;
+	padding: 15px 15px;
+	font-weight: normal;
+	font-family: Bahnschrift;
+}
+
+.dropdown-content li a:hover{
+	color: blue;
+}
+
+.dropdown:hover .dropdown-content{
+	display: block;
+}
+
+.isi-artikel{
+	display: flex;
+	background: darkblue;
+	justify-content: flex-start;
+}
+
+.isi-artikel p{
+	max-width: 400px;
+	background: rgba(0,0,0,0.5);
+	padding: 30px;
+	border-radius: 10px;
+	display: flex;
+
+}
+
+.gambar-artikel{
+	width: 600px;
+	height: 400px;
+
+}
